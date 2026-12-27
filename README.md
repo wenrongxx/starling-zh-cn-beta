@@ -1,7 +1,7 @@
 # Starling 简体中文汉化 · 0.9.3 测试通道
 
 > **非官方**简体中文本地化分支，基于 [Sunrise](https://github.com/sunrise-org/sunrise) 与 [Starling](https://github.com/starling-client/starling)（Sunrise 的 Android 移植）。
-> 与 Sunrise、Starling、Mojang、Microsoft 均无隶属关系。**0.9.0 正式版**在 [wenrongxx/starling-zh-cn](https://github.com/wenrongxx/starling-zh-cn)，按 AGPL-3.0-or-later 发布；**0.9.3 测试版（本仓库）**按上游条款 **PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0** 发布；**两者分开、互不并入**。
+> 与 Sunrise、Starling、Mojang、Microsoft 均无隶属关系。**0.9.0 正式版**在 [wenrongxx/starling-zh-cn](https://github.com/wenrongxx/starling-zh-cn)，按 AGPL-3.0-or-later 发布，**已停止维护（2026-12-28，最后构建 r38）**；**0.9.3 测试版（本仓库）继续测试维护**，按上游条款 **PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0** 发布；**两者分开、互不并入**。
 
 ## 当前测试版：v0.9.3-zh-cn.22-beta.6
 
@@ -10,7 +10,8 @@
   - `starling-beta-0.9.3-zh-cn.22-beta.6.apk`（Linux 构建、发布签名；含内置许可/声明 `assets/licenses/`）
   - `starling-beta-0.9.3-zh-cn.22-beta.6-src.zip`（**完整对应源码**，含 `LICENSE`、`LICENSING.md`、`LICENSES/`、`THIRD_PARTY_NOTICES.md`、`FORK-NOTICE.md`、`packaging/android/licenses/jre25/`、字体 OFL）
   - `SHA256SUMS.txt`
-- 历史测试版 `v0.9.3-zh-cn.22-beta.1` 已停止分发，请使用 beta.6；旧的 `0.9.0` 测试版只作为历史记录，0.9.0 正式版请到主仓库。
+- 历史测试版 `v0.9.3-zh-cn.22-beta.1` 已停止分发，请使用 beta.6；旧的 `0.9.0` 测试版只作为历史记录，0.9.0 正式版请到主仓库（已停止维护，最后构建 r38，源码/AGPL 声明见其 Release）。
+- **0.9.3 测试通道继续维护/测试**（尚未停止）；后续若停止会在本仓库与站点说明。
 
 ## 许可与合规（摘要；以原文为准，非法律意见）
 
