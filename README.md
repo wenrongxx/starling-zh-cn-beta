@@ -12,7 +12,7 @@
   - `SHA256SUMS.txt`
 - 旧测试版 `v0.9.3-zh-cn.22-beta.6`（陶瓦为 JNI+修改版 API 的 Shield/AGPL 组合）已转为 **Draft/停止分发**；`v0.9.3-zh-cn.22-beta.1` 亦为 Draft；请使用 **beta.7**。旧的 `0.9.0` 测试版只作为历史记录，0.9.0 正式版请到主仓库（已停止维护，最后构建 r38，源码/AGPL 声明见其 Release）。
 - **beta.7 重点**：陶瓦联机改为**官方未修改 Linux arm64 独立程序**（独立进程 + 本机 HTTP API + 界面署名，AGPL 例外①②；无 JNI/修改版 API/VpnService，App 回到纯 Shield 代码）；**targetSdk 28** 是为让未修改 daemon 在 Android 10+ W^X 下运行（实测 28 允许、35 被拒）；**仅适合侧载/自用，不适合 Google Play**，Android 未来版本可能收紧；不接受时改用 Play with Friends 或向陶瓦作者申请例外。
-- **已知限制**：房客依赖公共节点（`public.easytier.top`/`public2.easytier.cn` 当前无 DNS，etnode 在 IPv4-only 模拟器上失败；真机/自建节点待验证）；游戏内 HUD 联机入口未点通（启动器页联机入口已验证）；真实客户端加入/语音、targetSdk 28 的 Mods/Compile/LittleSkin 未完整回归。详见 Release 说明与 `_work` 验证记录（源码包 `README.md`）。
+- **已知限制**：房客依赖公共节点（`public.easytier.top`/`public2.easytier.cn` 当前无 DNS，etnode 在 IPv4-only 模拟器上失败；真机/自建节点待验证）；**默认公共节点当前无法解析/连接，房客加入目前不可用**（需等上游恢复或自建节点；本版无节点配置 UI）；**游戏内 HUD 联机入口已验证**（MCPE 下左上角 H → Starling 控制中心 → 联机；真实 LAN 创建房间成功）；真实客户端加入/语音、targetSdk 28 的 Mods/Compile/LittleSkin 仍未完整回归。详见 Release 说明与 `_work` 验证记录（源码包 `README.md`）。
 - **0.9.3 测试通道继续维护/测试**（尚未停止）；后续若停止会在本仓库与站点说明。
 
 ## 许可与合规（摘要；以原文为准，非法律意见）
