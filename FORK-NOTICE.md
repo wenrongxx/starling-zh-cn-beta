@@ -1,6 +1,6 @@
 # Fork notice / 汉化分支补充声明
 
-本文件是 **Starling 0.9.3 简体中文汉化分支（测试版，`starling-beta-0.9.3-zh-cn.22-beta.6`）** 的补充声明，与上游 `LICENSE`、`LICENSING.md`、`THIRD_PARTY_NOTICES.md`、`LICENSES/` 一起适用。上游声明原文保留不变；本文件只补充本分支的身份、许可、第三方组件与源码获取方式。**非法律意见。**
+本文件是 **Starling 0.9.3 简体中文汉化分支（测试版，`starling-beta-0.9.3-zh-cn.22-beta.7`）** 的补充声明，与上游 `LICENSE`、`LICENSING.md`、`THIRD_PARTY_NOTICES.md`、`LICENSES/` 一起适用。上游声明原文保留不变；本文件只补充本分支的身份、许可、第三方组件与源码获取方式。**非法律意见。**
 
 ## 1. 身份（Sunrise Additional Terms 1.0 §3e）
 
@@ -27,19 +27,22 @@
 
 | 组件 | 位置 | 许可 | 来源 / 对应源码 |
 |---|---|---|---|
-| 陶瓦联机 Terracotta（**已修改**） | `packaging/android/java/net/burningtnt/terracotta/TerracottaAndroidAPI.java`、`packaging/android/java/io/github/juanluci/starling/Terracotta{Manager,VpnService}.java`、`packaging/android/prebuilt/arm64-v8a/libterracotta.so`、APK `lib/arm64-v8a/libterracotta.so` | **AGPL-3.0**（`LICENSES/AGPL-3.0-or-later.txt`） | <https://github.com/burningtnt/Terracotta>（版本 0.4.2）；见下 |
+| 陶瓦联机 Terracotta（**未修改**，独立进程） | `packaging/android/prebuilt/arm64-v8a/libterracotta_daemon.so`、APK `lib/arm64-v8a/libterracotta_daemon.so` | **AGPL-3.0-or-later**（`LICENSES/AGPL-3.0-or-later.txt`） | 官方 Terracotta v0.4.2 `terracotta-0.4.2-linux-arm64` 发行包（未修改；SHA-256 `1CC03ED2CCAAB8A7B64E8EB375CCFB8C1D4CD28F4C1A242FE3B492522F9F4AAD`）；源码 <https://github.com/burningtnt/Terracotta> tag `v0.4.2`；见下 |
 | OpenJDK 25（Android arm64，**随 APK 分发**） | `packaging/android/prebuilt/jre25-android-arm64.tar.xz`、APK `assets/jre25-android-arm64.tar.xz` | GPLv2 + Classpath Exception（`packaging/android/licenses/jre25/`；tar 内 `legal/` 亦含全文） | AngelAuraMC `download_jre25`，OpenJDK 25.0.5；源码 <https://github.com/openjdk/jdk>，构建/补丁 <https://github.com/AngelAuraMC/angelauramc-openjdk-build>（未修改，原样分发） |
 | Noto Sans SC / Geist（合并字体 `zh.ttf`、诊断字体） | `packaging/lowbudget/pack/assets/minecraft/font/zh.ttf`、`crates/sunrise-theme/fonts/Geist*.ttf`、APK `assets/lowbudget.zip`、`assets/diagnostic-fonts/` | SIL OFL 1.1（`LICENSES/OFL-NotoSansSC.txt`、`LICENSES/OFL-Geist.txt`；并随 `lowbudget.zip` / `assets/licenses/` 分发） | Adobe/Google Noto Sans SC；The Geist Project Authors；见 OFL 文件 |
 | Bricolage Grotesque / Pixelify Sans | `crates/sunrise-theme/fonts/` | SIL OFL 1.1（`crates/sunrise-theme/fonts/OFL-*.txt`） | 上游 `THIRD_PARTY_NOTICES.md` |
 | Starling 模组商店 / 编译服务 | `crates/sunrise-client/src/starling_store.rs`、`crates/sunrise-client-gameplay/src/game/starling/native_builds.rs` | 服务（非代码许可） | Starling 上游服务 `starling-client/mod-builds`、`starling-compile.starling-client.workers.dev`（**不是 Sunrise 服务**）；可自建，见 `SELF-HOSTING.md` |
 | Minecraft 游戏资源 | 不随本项目分发（APK 无游戏 jar/assets；`lowbudget.zip` 仅含本项目/上游自制皮肤、字体与语言键；语言文本版权归 Mojang/原译者） | Minecraft EULA/使用准则，独立于本许可 | 首次启动由应用从 Mojang 官方地址下载；未知会 Mojang/Microsoft |
 
-### 陶瓦联机（Terracotta）修改与对应源码（AGPL-3.0）
-- `libterracotta.so` = 上游 Terracotta **0.4.2** 预构建（`terracotta-0.4.2-android-arm64v8a.so`，未修改；SHA-256 前缀 `fc426710…`）；对应源码见 <https://github.com/burningtnt/Terracotta>（0.4.2）。
-- Java 侧修改：
-  - `net/burningtnt/terracotta/TerracottaAndroidAPI.java`：VpnService 请求超时/被拒时不再抛 `IllegalStateException` 穿透 JNI，改为记录警告并返回 `-1`（避免进程 SIGABRT）。**修改后的完整源码见本源码包。**
-  - `io/github/juanluci/starling/TerracottaManager.java`、`TerracottaVpnService.java`：本分支/上游 Starling 新增的宿主侧代码（AGPL-3.0；完整源码见本源码包）。
-- 本分支对 Terracotta 的修改源码按 AGPL-3.0 提供（源码包 + 仓库）；`libterracotta.so` 未修改，对应源码按上游仓库获取。
+### 陶瓦联机（Terracotta）未修改独立程序与 AGPL 例外（AGPL-3.0-or-later）
+
+- **做法**：本分支不再加载/修改 JNI 的 `libterracotta.so`，也不再复制或修改 `TerracottaAndroidAPI.java`。APK 内 `lib/arm64-v8a/libterracotta_daemon.so` 是 **官方未修改**的 Terracotta v0.4.2 Linux arm64 独立程序（官方 release 资产 `terracotta-0.4.2-linux-arm64-pkg.tar.gz` 内的 `terracotta-0.4.2-linux-arm64`，静态 musl，10,029,568 字节，SHA-256 `1CC03ED2CCAAB8A7B64E8EB375CCFB8C1D4CD28F4C1A242FE3B492522F9F4AAD`）；仅把文件名改为 `libterracotta_daemon.so` 供 Android 解包，**二进制内容未修改**。
+- **不链接、独立进程**：应用不静态/动态链接陶瓦，也不加载其 JNI 库；需要联机时把该程序作为**独立子进程**启动（`--hmcl <portfile>` 集成模式），应用只经 `127.0.0.1` 的 HTTP API（`/meta`、`/state`、`/state/scanning`、`/state/guesting`、`/state/ide`）与其通信；联机页显示 `Terracotta © burningtnt · AGPL-3.0` 署名，关于/致谢页与 `assets/licenses/` 随附 AGPL 全文、本声明与源码链接。
+- **依赖的例外**：Terracotta 的许可为 AGPL-3.0-or-later 并附例外：① 打包**未修改的二进制**且**不静态/动态链接**；或 ② 经**进程间通信接口**与**未修改的陶瓦程序**交互，并在界面明显处标识版权。本分支的用法同时满足 ①（未修改二进制、不链接）与 ②（HTTP IPC + 未修改程序 + 界面署名）。例外原文见 Terracotta README / PR #68（其措辞沿用 Authlib-Injector 的例外，**非法律意见**；正式发布前建议咨询律师确认其解释）。
+- **官方程序本身的能力**：Terracotta 0.4.2 的房间使用 `--no-tun` + EasyTier 端口转发（`Argument::NoTun`/`PortForward`），不需要 VpnService/TUN。房主先在存档内“对局域网开放”，应用调用 `/state/scanning` 生成房间号；房客输入房间号后调用 `/state/guesting`，陶瓦建立本地端口转发（房客连 `127.0.0.1:<port>`），连接后 `guest-ok` 并由陶瓦 FakeServer 在本地广播 LAN 条目。
+- **Android 10+ W^X 与 targetSdk 28**：未修改的陶瓦程序会把内嵌的 EasyTier 释放到 TMPDIR 再执行。Android 10+ 对 targetSdk ≥29 的应用禁止执行 app 数据目录里的文件；本机实测 targetSdk 35 时 `avc: denied { execute_no_trans }`（易梯无法启动，daemon 退出），targetSdk 28 时 `avc: granted`（`untrusted_app_27`），房主/房客链路正常。因此本 APK 的 `TARGET_SDK` 设为 **28**（见 `packaging/android/build_apk.py`），这是为保留“官方未修改程序 + 独立进程 + HTTP”方案的有意取舍；**仅适合侧载/自用，不适合 Google Play（Play 要求较新 targetSdk）**，Android 未来版本可能收紧。若不接受此取舍：改用上游 Play with Friends，或向陶瓦作者申请书面例外/Android 专用 daemon（链接 EasyTier、无需外部 exec）。minSdk 仍为 26。
+- **对应源码**：本分支未修改 Terracotta，故没有需要按 AGPL 提供的修改源码；对应源码即上游 `burningtnt/Terracotta` **v0.4.2**（<https://github.com/burningtnt/Terracotta/tree/v0.4.2>），官方 release 资产 `terracotta-0.4.2-linux-arm64-pkg.tar.gz`（SHA-256 `845285FF264AC5FBC16DB1A1605AD190E7FA64196516068CC309DE5A1D2BF66D`）。AGPL 全文见 `LICENSES/AGPL-3.0-or-later.txt`。
+- **App 自身代码**：本分支的 Rust HTTP 客户端/UI 与其它自有改动仍按 **PolyForm Shield 1.0.0 + Sunrise Additional Terms 1.0** 提供；陶瓦二进制按 AGPL 独立适用，不因打包在同一 APK 而把 App 整体置于 AGPL（依据上述例外）。0.9.0 归档线（整线 AGPL + 修改版陶瓦 JNI）与本分支无关，见 §6。
 
 ### OpenJDK 25（GPLv2 + Classpath Exception，随 APK 分发）
 - APK 与源码包都带 `jre25-android-arm64.tar.xz`（AngelAuraMC `download_jre25` 的 OpenJDK 25.0.5 Android arm64 构建，未修改）；tar 内 `legal/` 含各模块许可证/Notice，`packaging/android/licenses/jre25/` 另附 GPLv2、Classpath Exception、Additional License Info、NOTICE。
@@ -68,4 +71,4 @@
 
 ---
 
-*最后更新：2026-12-28；对应构建 `0.9.3-zh-cn.22-beta.6`（build 63）。如有许可/归属问题请通过 beta 仓库 issue 联系。*
+*最后更新：2026-12-28；对应构建 `0.9.3-zh-cn.22-beta.7`（build 64）。如有许可/归属问题请通过 beta 仓库 issue 联系。*
