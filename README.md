@@ -44,6 +44,14 @@
 - macOS 构建的 APK 无法加载商店原版库（Rust std/alloc/mod_vocab 符号哈希不同）；仅 Linux 构建可加载商店 Compile v2 模组。
 - 目录搜索 `own_index` 走镜像仍可能较慢；商店已有库的模组可 Compile→重启→加载；商店无库的模组仍需构建服务（当前网络下可能不可用）。
 
+## 发布注意（更新提示，务必看）
+
+- **每个 beta Release 正文必须包含 `<!-- build: NN -->`**（beta.8 = `<!-- build: 65 -->`，beta.9 = 66，依此类推）。这是应用内 `update.rs::BUILD`，**不是** beta 序号（beta.8 ≠ 8），也**不是** `version.json build + 序号`（21+8=29 是错的）。站点 `version.yml` 会优先读它；0.9.3+ 的 Release 缺这个标记时 workflow 会跳过 `beta.json`（避免再写错 build）。
+- 站点 workflow 每 6 小时（或手动 `gh workflow run version.yml -R wenrongxx/starling-site --ref main`）从 Release 生成 `beta.json`/`version.json`；GitHub Pages CDN 最多缓存 10 分钟。
+- beta APK 目前只在 GitHub Release；`dl.starling.wenrongxx.top` 镜像没有 beta 包（workflow 会检查，只有 200 才放首位；否则用 GitHub URL）。
+- 验证清单：旧 build（如 beta.7=64）应出现 Play 页横幅 + 标题画面“有新版本”并可下载/拉起安装器；当前 build（beta.8=65）不提示；本地/自测 build 高于线上（如 beta.9-local=66）不提示（正常）。
+- 2026-12-28 实际故障：beta.8 Release 正文缺 `<!-- build: 65 -->` → workflow 写成 build 29 → beta.6/7/8 全部不提示。已修：Release 加标记、workflow 加护栏、beta.json 修正为 65；详见 `_work/update_prompt_audit.md`。
+
 ## 反馈
 
 请在本仓库 issue 反馈；请勿在 issue 中粘贴账号/密钥/个人路径。旧正式版 0.9.0 的问题请到 [wenrongxx/starling-zh-cn](https://github.com/wenrongxx/starling-zh-cn)。
