@@ -45,7 +45,7 @@
 
 - **每个 beta Release 正文必须包含 `<!-- build: NN -->`**（beta.9 = `<!-- build: 66 -->`，beta.10 = 67，依此类推）。这是应用内 `update.rs::BUILD`，**不是** beta 序号，也**不是** `version.json build + 序号`。站点 `version.yml` 会优先读它；0.9.3+ 缺标记时会跳过 `beta.json`。
 - 站点 workflow 每 6 小时（或手动 `gh workflow run version.yml -R wenrongxx/starling-site --ref main`）从 Release 生成 `beta.json`/`version.json`；GitHub Pages CDN 最多缓存 10 分钟。
-- beta APK 目前只在 GitHub Release；`dl.starling.wenrongxx.top` 无 beta 包（workflow 检查，只有 200 才放首位；否则 GitHub URL）。
+- beta APK 同时放 **R2 国内主源**（`https://dl.starling.wenrongxx.top/<apk_name>`）与 GitHub Release；`beta.json` 的 `apk_url`/`apk_urls[0]` 指向 R2，GitHub 为备源（workflow 会检查 R2 是否 200，存在才放首位）。R2 桶只保留最新正式版（built + update）+ 最新测试版 APK；对象名带版本，避免 CDN 缓存旧包。
 - 验证：旧 build（如 beta.8=65）应出现 Play 页横幅 + 标题画面“有新版本”并可下载/拉起安装器；当前 build（beta.9=66）不提示；本地测试 build 更高时不提示。
 
 ## 反馈
